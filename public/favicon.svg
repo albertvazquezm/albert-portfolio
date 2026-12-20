@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="6" fill="#242424" />
+  <!-- Capital A from the site's Space Mono Bold font. -->
+  <path fill="#fff" d="M12.05 56L23.5 8L40.5 8L51.95 56L42.49 56L40.16 45.71L23.84 45.71L21.51 56ZM25.76 37.07L38.17 37.07L32.62 12.53L31.38 12.53Z" />
+</svg>
