@@ -78,29 +78,12 @@ body {
 .intro :focus-visible { outline-color: var(--profile-ink); }
 
 .intro h1 {
-  max-width: 15ch;
   font-family: var(--font-heading);
-  font-size: clamp(2.5rem, 3.7vw, 4rem);
+  font-size: clamp(2.5rem, 4.5vw, 4rem);
   font-weight: 700;
   line-height: 1.12;
   letter-spacing: -.04em;
   text-wrap: balance;
-}
-
-.intro-identity {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  align-items: stretch;
-  gap: 1.25rem;
-  max-width: 42rem;
-}
-
-.intro-portrait {
-  width: clamp(7rem, 10.5vw, 10.75rem);
-  margin-block: .6rem .2rem;
-  background: url('/portrait.jpg') center / cover no-repeat;
-  filter: grayscale(1);
-  border-radius: .375rem;
 }
 
 .intro-role {
@@ -405,12 +388,6 @@ body {
   :root { --page-gutter: 1rem; }
   .intro h1 { font-size: clamp(2rem, 11vw, 2.5rem); }
   .project-meta { padding-left: 3rem; }
-}
-
-@media (max-width: 35rem) {
-  .intro-content { padding-top: clamp(2rem, 6vh, 3rem); }
-  .intro-identity { grid-template-columns: 1fr; gap: .875rem; }
-  .intro-portrait { width: 6.5rem; aspect-ratio: 1; margin-block: 0; }
 }
 
 .recommendation-carousel {

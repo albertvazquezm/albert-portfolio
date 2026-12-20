@@ -58,14 +58,9 @@ const person = {
     <main class="frame">
       <header class="intro">
         <div class="intro-content">
-        <div class="intro-identity">
-          <div class="intro-portrait" role="img" aria-label={`Portrait of ${profile.name}`}></div>
-          <div>
-            <h1>{profile.name}</h1>
-            <p class="intro-role">{profile.role}</p>
-            <p class="intro-location">{profile.location}</p>
-          </div>
-        </div>
+        <h1>{profile.name}</h1>
+        <p class="intro-role">{profile.role}</p>
+        <p class="intro-location">{profile.location}</p>
         <p class="intro-bio">{profile.bio}</p>
         <nav class="intro-links" aria-label="Contact">
           {profile.links.map((link) => <a href={link.href}>{link.label}</a>)}
