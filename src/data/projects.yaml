@@ -1,0 +1,301 @@
+# Dates use YYYY-MM; null means the available information does not specify a value.
+# Logo assets are stored under public/logos. Source links record where each mark was found.
+- company_name: Karnov Group
+  company_country: Sweden
+  company_logo: /logos/karnov.png
+  company_logo_source: https://www.karnovgroup.com/en/
+  role: AI Engineer
+  engagement: Freelance
+  work_arrangement: Remote
+  start: '2026-02'
+  end: null
+  summary: >-
+    Karnov publishes legal information across four European countries. I own the
+    development of AI features for its Workspace application for lawyers, from
+    requirements and design to evaluation and production support.
+  technologies: [Python, gRPC, LangChain, LangGraph, Langfuse, LiteLLM, Rollbar, OOXML]
+  accomplishments:
+    - title: 89–97% success on document retrieval
+      description: >-
+        Designed an agent that uses summaries and section indexes to load relevant
+        parts of uploaded documents and combine them with legal search, with a
+        target of 10,000 pages.
+        Multilingual evaluations reached about 89% success on large document sets
+        and 97% on sets of up to 10 documents (1,000 pages), with around 13 seconds per query.
+    - title: AI editing of Word documents
+      description: >-
+        Built and validated an agent that edits Word's OOXML directly, including
+        styles and formatting. Users can preview proposed changes in Word.
+        The feature received positive feedback from customers and stakeholders.
+    - title: Legal document drafting
+      description: >-
+        Designed a multi-step workflow that searches legal sources, plans the document
+        structure and generates it section by section to handle long documents
+        without hitting model output limits. The draft includes references to its sources.
+    - title: Legal research and editing chat
+      description: >-
+        Built a ReAct agent with tools to answer legal questions, inspect documents
+        and propose edits that users can accept or reject. Answers cite both legal
+        sources and documents uploaded by the user.
+    - title: Evaluations and production reliability
+      description: >-
+        Worked with lawyers to validate features and build evaluation datasets.
+        Used Langfuse for tracing, masked sensitive data and applied prompt caching
+        to reduce inference costs. Used AI-assisted code reviews for quality and
+        security checks.
+
+- company_name: Tiny IDP
+  company_country: Spain
+  company_logo: /logos/tiny-idp.svg
+  company_logo_source: https://tiny-idp.com/
+  role: Founder
+  engagement: Own project
+  work_arrangement: Remote
+  start: null
+  end: null
+  display_year: '2026'
+  summary: >-
+    Tiny IDP turns documents into structured data using customizable AI extractors.
+    I built and maintain the product, from document processing and infrastructure
+    to the customer-facing application and billing.
+  technologies: [JavaScript, React, LLMs, OCR, API, Google Cloud Run]
+  accomplishments:
+    - title: 100,000+ documents processed
+      description: >-
+        Operated the API in production for around four years, serving multiple
+        paying customers and generating a profit.
+    - title: Hybrid document extraction
+      description: >-
+        Built a pipeline that combines LLMs, OCR and deterministic extraction algorithms
+        to read identity cards, passports and other official documents, including their
+        machine-readable zones (MRZ).
+    - title: Custom extraction schemas
+      description: >-
+        Built configurable extractors that let users define the fields they need,
+        retrieve structured JSON via an API and compare supported models and pricing.
+    - title: Independent product development
+      description: >-
+        Built the React interface and automated billing, and deployed and maintained
+        the service on Google Cloud Run.
+
+- company_name: Cori Clinical
+  company_country: United Kingdom
+  company_logo: /logos/cori.svg
+  company_logo_source: https://www.cori-clinical.com/
+  role: Founding Engineer
+  engagement: Freelance
+  work_arrangement: Remote
+  start: '2025-03'
+  end: '2025-12'
+  summary: >-
+    Cori Clinical uses AI to help research teams prepare clinical trial documents.
+    I joined as the first engineer, built the product and infrastructure, and led
+    technical decisions as the team grew.
+  technologies: [React, Next.js, TypeScript, Python, FastAPI, LangChain, LangGraph, Langfuse, LlamaIndex, PostgreSQL, GCP]
+  accomplishments:
+    - title: From demo to production
+      description: >-
+        Chose the architecture and technologies, built a Next.js frontend and
+        Python backend, and set up deployments and infrastructure on Google Cloud.
+    - title: Configurable document templates
+      description: >-
+        Built a template editor that lets clinical experts define document sections,
+        required information and its sources. This expanded the product from drafting
+        a single clinical protocol to supporting multiple clinical trial document types.
+    - title: 100+ pages in under 10 minutes
+      description: >-
+        Designed a drafting workflow that retrieves information from uploaded files
+        using LlamaIndex and OCR, asks users for missing information, and generates
+        sections in parallel.
+    - title: Security and certification
+      description: >-
+        Led the technical work for ISO and SOC 2 certification, including protection
+        of sensitive clinical data, restricted access to production data, prompt
+        security and Langfuse tracing for AI workflows.
+    - title: Hiring and clinical evaluations
+      description: >-
+        Led technical interviews and onboarding for two additional engineers.
+        Worked directly with clinical experts to evaluate and improve the generated documents.
+
+- company_name: A.Team
+  company_country: United States
+  company_logo: /logos/ateam.png
+  company_logo_source: https://www.a.team/about
+  role: Full Stack Engineer
+  engagement: Freelance
+  work_arrangement: Remote
+  start: '2021-12'
+  end: '2025-01'
+  summary: >-
+    A.Team is a talent marketplace that matches technical professionals with projects.
+    I built full-stack features and led the development of AI and recruitment
+    automation tools from design to production.
+  technologies: [React, TypeScript, Node.js, NestJS, LangChain, Langfuse, MongoDB, Python, GCP, AWS, SQL]
+  accomplishments:
+    - title: Automated candidate outreach
+      description: >-
+        Built a system that selects candidates and sends emails in batches, monitors
+        responses in real time, and stops when enough qualified candidates apply.
+        The automation saved the equivalent of one full-time recruiting role.
+    - title: AI-assisted candidate search and email
+      description: >-
+        Built a campaign tool for discovering relevant profiles with semantic search.
+        Added AI-generated emails tailored to the project and each candidate's profile.
+    - title: Prompt management
+      description: >-
+        Built an internal tool for recruiters to edit, version and test prompts
+        against different candidate profiles and LLMs, with Langfuse integration.
+    - title: 70% fewer inappropriate profile photos
+      description: >-
+        Built a computer vision feature to detect profile photos that did not
+        meet platform requirements.
+    - title: Product analytics and delivery
+      description: >-
+        Owned email and notification features, including release flags and usage
+        analytics. Built and maintained ETL pipelines in Google Cloud to track email
+        delivery and engagement and automate decisions about subscriptions.
+
+- company_name: Accenture (Vodacom)
+  company_country: South Africa
+  company_logo: /logos/accenture.svg
+  company_logo_source: https://investor.accenture.com/
+  role: Backend Lead Engineer
+  engagement: Freelance
+  work_arrangement: Remote
+  start: '2021-04'
+  end: '2021-12'
+  summary: >-
+    Accenture delivered e-commerce software for Vodacom, a telecommunications
+    company. I led a team of four engineers responsible for backend services
+    supporting its web and mobile applications.
+  technologies: [TypeScript, Node.js, Jest]
+  accomplishments:
+    - title: E-commerce APIs
+      description: >-
+        Built API endpoints that consolidated data from multiple sources and made
+        it available to the web and mobile applications.
+    - title: Backend team leadership
+      description: >-
+        Led four engineers and coordinated delivery, with a focus on API quality,
+        performance, automated testing with Jest and handover to the client.
+
+- company_name: Mallorca Bootcamp
+  company_country: Spain
+  company_logo: /logos/mallorca.jpg
+  company_logo_source: https://xitter.cf/mallorcabootcam
+  role: Founder & Mentor
+  engagement: Own project
+  work_arrangement: Remote
+  start: '2020-05'
+  end: '2021-04'
+  summary: >-
+    I founded a full-stack development bootcamp to prepare students for software
+    development roles, and was responsible for the curriculum, teaching and mentoring.
+  accomplishments:
+    - title: Full-stack curriculum
+      description: >-
+        Designed the course syllabus, prepared classes and taught students the skills
+        needed to build full-stack web applications.
+    - title: All students found jobs
+      description: >-
+        Mentored students throughout the course and guided them in their job search.
+        All of them went on to find jobs at technology companies.
+
+- company_name: ABB Robotics
+  company_country: Switzerland
+  company_logo: /logos/abb.svg
+  company_logo_source: https://commons.wikimedia.org/wiki/File:ABB_logo.svg
+  role: Full Stack Engineer
+  engagement: Freelance
+  start: '2017-11'
+  end: '2021-03'
+  summary: >-
+    ABB Robotics manufactures industrial robots. I worked in its digital accelerator,
+    building predictive maintenance and analytics software that connected directly
+    to robots, both in factories and in the cloud.
+  technologies: [Node.js, TypeScript, Vue.js, MongoDB, React Native, WebSockets, MQTT, RabbitMQ]
+  accomplishments:
+    - title: 500–1,000 robot events per second
+      description: >-
+        Built and optimized a Node.js edge service that collects robot telemetry
+        over MQTT, batches database writes and republishes data through MQTT and
+        WebSockets for other applications. Optimized it to run continuously on factory edge devices.
+    - title: Real-time welding quality monitoring
+      description: >-
+        Developed an application that detects when automotive welding robots exceed
+        their calibration limits. Immediate on-screen and email alerts let operators
+        stop the machine before more defective parts were produced.
+    - title: Factory deployments and mobile tooling
+      description: >-
+        Built a React Native application for accessing robot data. Worked directly
+        with robots in factories and deployed software in both cloud and on-premises
+        environments, including robots without internet access.
+
+- company_name: Adaptive Consulting
+  company_country: United Kingdom
+  company_logo: /logos/adaptive.png
+  company_logo_source: https://weareadaptive.com/
+  role: Frontend Engineer
+  engagement: Employee
+  start: '2016-07'
+  end: '2017-11'
+  summary: >-
+    Adaptive builds trading technology. I worked on the frontend of a real-time
+    desktop trading application, including market data visualizations and application delivery.
+  technologies: [React, TypeScript, WebSockets, Electron, D3.js]
+  accomplishments:
+    - title: Live market data
+      description: >-
+        Built trading tables and charts that updated as market data arrived over
+        WebSockets, using React and D3.js.
+    - title: Desktop application delivery
+      description: >-
+        Packaged the trading application with Electron and implemented automatic
+        updates for installed desktop clients.
+
+- company_name: Desigual
+  company_country: Spain
+  company_logo: /logos/desigual.png
+  company_logo_source: https://www.desigual.com/en_US/
+  role: Frontend Engineer
+  engagement: Freelance
+  start: '2015-07'
+  end: '2016-03'
+  summary: >-
+    Desigual is an international fashion brand. I led frontend development on
+    key parts of its global e-commerce website and helped plan its next frontend architecture.
+  technologies: [AngularJS, Angular 2, JavaScript, TypeScript]
+  accomplishments:
+    - title: Core e-commerce features
+      description: >-
+        Led development of the online checkout, store locator and purchase history
+        features for customers across the global website.
+    - title: Angular migration
+      description: >-
+        Designed a phased migration from AngularJS to Angular 2 so the existing
+        website could be migrated incrementally.
+
+- company_name: Havas Media & other clients
+  company_country: Spain
+  company_logo: /logos/havas.webp
+  company_logo_source: https://havasmedianetwork.com/
+  role: Frontend Engineer
+  engagement: Freelance
+  work_arrangement: Remote
+  start: '2013-06'
+  end: '2015-07'
+  summary: >-
+    Havas Media is a media agency. I worked on websites and web applications
+    for its clients and other companies across several industries.
+  technologies: [HTML5, CSS3, PHP, JavaScript, jQuery, SCSS]
+  accomplishments:
+    - title: PortAventura World
+      description: >-
+        Implemented multilingual support for the theme park's website to serve visitors
+        in different languages.
+    - title: AstraZeneca
+      description: >-
+        Contributed to a web tool for managing drug inventory and dosing.
+    - title: Ecran
+      description: >-
+        Built a custom WordPress template for the brand's website.

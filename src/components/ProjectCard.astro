@@ -1,0 +1,74 @@
+---
+interface Props {
+  project: {
+    role: string;
+    start: string | null;
+    end: string | null;
+    display_year?: string;
+    summary: string;
+    technologies?: string[];
+    accomplishments: {
+      title: string;
+      description: string;
+    }[];
+    company_name: string;
+    company_country: string;
+    engagement: 'Freelance' | 'Employee' | 'Own project';
+    work_arrangement?: 'Remote' | 'On-site';
+    company_logo: string | null;
+    company_logo_source?: string;
+  };
+  index: number;
+}
+
+const { project, index } = Astro.props;
+const firstYear = project.start?.slice(0, 4);
+const lastYear = project.end?.slice(0, 4);
+const yearLabel = project.display_year ?? (firstYear && lastYear && firstYear !== lastYear
+  ? `${firstYear}–${lastYear}`
+  : firstYear ?? lastYear);
+const initials = project.company_name.split(/[ .]+/).slice(0, 2).map((word) => word[0]).join('');
+const titleId = `project-title-${index}`;
+const companyId = `project-company-${index}`;
+---
+<article class="project-card" aria-labelledby={`${companyId} ${titleId}`}>
+  <header class="project-meta">
+    <span class="company-mark" aria-hidden="true">
+      {project.company_logo
+        ? <img src={project.company_logo} alt="" width="46" height="46" loading={index < 3 ? 'eager' : 'lazy'} decoding="async" />
+        : <span>{initials}</span>}
+    </span>
+    <div class="project-meta-copy">
+      <div class="project-role-row">
+        <h3 class="project-title" id={titleId}>{project.role}</h3>
+        {yearLabel && <p class="project-year">{yearLabel}</p>}
+      </div>
+      <div class="project-company">
+        <p id={companyId}>{project.company_name}</p>
+        <p class="project-country">{project.company_country}</p>
+      </div>
+    </div>
+  </header>
+
+  <div class="project-copy">
+    <p class="project-description">{project.summary}</p>
+  </div>
+
+  <details class="project-details">
+    <summary class="project-toggle">
+      <span class="project-toggle-collapsed">View highlights</span>
+      <span class="project-toggle-expanded">Hide highlights</span>
+      <span class="sr-only"> for {project.company_name}</span>
+      <span class="project-chevron" aria-hidden="true"></span>
+    </summary>
+
+    <ul class="project-expanded" role="list" aria-label="Highlights">
+      {project.accomplishments.map((accomplishment) => (
+        <li class="project-accomplishment">
+          <strong>{accomplishment.title}</strong>
+          <p>{accomplishment.description}</p>
+        </li>
+      ))}
+    </ul>
+  </details>
+</article>
