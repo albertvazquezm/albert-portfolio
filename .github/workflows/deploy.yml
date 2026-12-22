@@ -26,7 +26,9 @@ jobs:
       - uses: actions/configure-pages@v5
         id: pages
       - run: npm ci
-      - run: npm run build
+      - run: |
+          export SITE_URL="${SITE_URL/#http:/https:}"
+          npm run build
         env:
           SITE_URL: ${{ steps.pages.outputs.base_url }}
       - uses: actions/upload-pages-artifact@v4
