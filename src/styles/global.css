@@ -30,12 +30,13 @@
   --profile-muted: #d0d0d0;
   --ink: #1d1d1d;
   --muted: #505050;
-  --accent: #414141;
-  --selected: #333;
+  --accent: #ffc300;
+  --selected: var(--accent);
   --selected-ink: #fff;
   --text-small: .875rem;
   --text-body: 1rem;
   --text-section: 1.125rem;
+  --content-max: 800px;
   --page-gutter: clamp(1.25rem, 4vw, 4rem);
   --page-top: clamp(3rem, 8vh, 6rem);
 }
@@ -57,6 +58,29 @@ body {
   outline-offset: 4px;
 }
 
+.intro-name {
+  text-decoration-line: underline;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: .28em;
+  text-underline-offset: -.08em;
+  text-decoration-skip-ink: none;
+}
+
+a,
+.link-label {
+  color: inherit;
+  text-decoration-line: underline;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 2px;
+  text-underline-offset: .2em;
+}
+
+a:hover,
+a:hover .link-label,
+.project-toggle:hover .link-label {
+  text-decoration-thickness: 3px;
+}
+
 .frame {
   display: grid;
   align-items: start;
@@ -65,8 +89,9 @@ body {
 }
 
 .intro {
+  --profile-gutter: max(var(--page-gutter), calc((100vw - var(--content-max)) / 2));
   min-width: 0;
-  padding: 0 var(--page-gutter) var(--page-gutter);
+  padding: 0 var(--profile-gutter) var(--profile-gutter);
   background: var(--profile-bg);
   color: var(--profile-ink);
 }
@@ -77,9 +102,9 @@ body {
 
 .intro :focus-visible { outline-color: var(--profile-ink); }
 
-.intro h1 {
+.intro-name {
   font-family: var(--font-heading);
-  font-size: clamp(2.5rem, 4.5vw, 4rem);
+  font-size: clamp(2.5rem, 3.8vw, 3.75rem);
   font-weight: 700;
   line-height: 1.12;
   letter-spacing: -.04em;
@@ -120,22 +145,22 @@ body {
   font-weight: 600;
 }
 
-.intro-links a {
-  text-decoration: underline;
-  text-decoration-color: currentColor;
-  text-decoration-thickness: 1px;
-  text-underline-offset: .3rem;
-}
+.intro a { color: var(--profile-ink); }
 
-.intro-links a:hover { text-decoration-thickness: 2px; }
-
-#projects {
+.portfolio-content {
   min-width: 0;
   align-self: stretch;
   padding: var(--page-top) var(--page-gutter) calc(clamp(3rem, 8vw, 6rem) + var(--project-scroll-space, 0px));
   background: var(--page);
 }
 
+.portfolio-inner {
+  width: 100%;
+  max-width: var(--content-max);
+  margin-inline: auto;
+}
+
+#articles-heading,
 #projects-heading,
 .recommendation-heading h2 {
   font-family: var(--font-heading);
@@ -147,6 +172,52 @@ body {
 
 #projects-heading {
   margin-bottom: 1.75rem;
+}
+
+#articles {
+  margin-bottom: 2.75rem;
+  scroll-margin-top: 2rem;
+}
+
+#articles-heading { margin-bottom: 1.25rem; }
+
+.article-preview {
+  padding: 1rem 0 1.5rem;
+  border-bottom: 1px solid #d8d8d8;
+}
+
+.article-preview:first-child { padding-top: 0; }
+
+.article-preview-link {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  font-family: var(--font-heading);
+  font-size: clamp(1.25rem, 1.65vw, 1.5rem);
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: -.03em;
+  text-decoration-line: none;
+}
+
+.article-preview-link h3 { overflow-wrap: anywhere; }
+.article-preview-arrow { flex-shrink: 0; font-size: 1.125rem; font-weight: 400; }
+
+.article-preview p {
+  max-width: 65ch;
+  margin-top: .55rem;
+  color: var(--muted);
+  text-wrap: pretty;
+}
+
+.article-preview-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+  margin-top: .8rem;
+  color: var(--muted);
+  font-size: var(--text-small);
 }
 
 .project-grid {
@@ -268,7 +339,7 @@ body {
   min-height: 2.75rem;
   margin-top: -.25rem;
   padding: .3rem .4rem .3rem 0;
-  color: var(--accent);
+  color: var(--ink);
   font-size: var(--text-body);
   font-weight: 600;
   cursor: pointer;
@@ -276,13 +347,6 @@ body {
 }
 
 .project-toggle::-webkit-details-marker { display: none; }
-
-@media (hover: hover) {
-  .project-card:hover .project-toggle {
-    text-decoration: underline;
-    text-underline-offset: .25rem;
-  }
-}
 
 .project-toggle-expanded,
 .project-details[open] .project-toggle .project-toggle-collapsed {
@@ -354,25 +418,45 @@ body {
   to { opacity: 1; transform: translateY(0); }
 }
 
-@media (min-width: 72rem) and (min-height: 48rem) {
+@media (min-width: 64rem) {
   .frame {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    background: var(--profile-bg);
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    background: linear-gradient(to right, var(--profile-bg) 40%, var(--page) 40%);
   }
 
+  #articles { scroll-margin-top: var(--page-top); }
+
   .intro {
+    --profile-gutter: max(var(--page-gutter), calc((40vw - var(--content-max)) / 2));
     display: flex;
     flex-direction: column;
+    gap: 2rem;
     position: sticky;
     top: 0;
     height: 100svh;
-    overflow-y: auto;
+    overflow: hidden;
   }
 
   .intro-content {
-    flex-shrink: 0;
-    min-height: calc(50svh - var(--page-gutter));
+    flex-shrink: 1;
+    min-height: max(0px, calc(50svh - var(--profile-gutter) - 2rem));
+    padding-bottom: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
   }
+}
+
+@media (width < 64rem) {
+  .frame-article .intro { display: none; }
+}
+
+@keyframes panel-out {
+  to { opacity: 0; transform: translateX(-8px); }
+}
+
+@keyframes panel-in {
+  from { opacity: 0; transform: translateX(12px); }
+  to { opacity: 1; transform: translateX(0); }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -381,12 +465,12 @@ body {
 }
 
 /* Keep long names and text readable on narrow screens and at high zoom. */
-.intro h1, .project-title, .project-company, .project-description,
+.intro-name, .project-title, .project-company, .project-description,
 .project-accomplishment { overflow-wrap: anywhere; }
 
 @media (max-width: 22rem) {
   :root { --page-gutter: 1rem; }
-  .intro h1 { font-size: clamp(2rem, 11vw, 2.5rem); }
+  .intro-name { font-size: clamp(2rem, 11vw, 2.5rem); }
   .project-meta { padding-left: 3rem; }
 }
 
@@ -403,6 +487,27 @@ body {
   flex-wrap: wrap;
   gap: 1rem;
   margin-bottom: 1rem;
+}
+
+.recommendation-heart {
+  display: inline-block;
+  width: 1em;
+  height: .8em;
+  background: #ff414b;
+  clip-path: polygon(
+    10% 0, 40% 0, 40% 12.5%, 60% 12.5%, 60% 0, 90% 0,
+    90% 12.5%, 100% 12.5%, 100% 50%, 90% 50%, 90% 62.5%,
+    80% 62.5%, 80% 75%, 70% 75%, 70% 87.5%, 60% 87.5%,
+    60% 100%, 40% 100%, 40% 87.5%, 30% 87.5%, 30% 75%,
+    20% 75%, 20% 62.5%, 10% 62.5%, 10% 50%, 0 50%, 0 12.5%, 10% 12.5%
+  );
+  animation: heartbeat 1.6s ease-in-out infinite;
+}
+
+@keyframes heartbeat {
+  0%, 24%, 48%, 100% { transform: scale(1); }
+  12% { transform: scale(1.2); }
+  36% { transform: scale(1.12); }
 }
 
 .recommendation-stage {
@@ -432,13 +537,23 @@ body {
   padding: clamp(1.25rem, 2.5vw, 2rem) clamp(1.25rem, 3vw, 2.5rem);
 }
 
-@media (min-width: 72rem) and (min-height: 48rem) {
-  .recommendation-carousel { flex: 1; min-height: 16rem; }
+@media (min-width: 64rem) {
+  .recommendation-carousel { flex: 1 0 min(14rem, 40svh); min-height: 0; }
   .recommendation-slides { height: 100%; }
   .recommendation { height: 100%; overflow: auto; overscroll-behavior: contain; }
 }
+
+@media (min-width: 64rem) and (max-height: 48rem) {
+  .intro { gap: 1.5rem; }
+  .intro-role { margin-top: .75rem; }
+  .intro-bio { margin-top: 1rem; font-size: 1rem; line-height: 1.5; }
+  .intro-links { margin-top: 1rem; }
+  .recommendation-heading { gap: .5rem; margin-bottom: .75rem; }
+  .recommendation { padding-block: clamp(1rem, 3vh, 1.5rem); }
+}
 @media (prefers-reduced-motion: reduce) {
   .recommendation-arrow { transition: none; }
+  .recommendation-heart { animation: none; }
 }
 .recommendation[hidden] { display: none; }
 .recommendation-content { width: 100%; max-width: 58ch; margin: auto; text-align: left; }
@@ -447,8 +562,6 @@ body {
 .recommendation-author { display: grid; gap: .15rem; min-width: 0; }
 .recommendation-author strong { color: var(--profile-ink); font-size: var(--text-body); font-weight: 700; }
 .recommendation-logo { flex: 0 0 2.5rem; width: 2.5rem; height: 2.5rem; object-fit: contain; filter: grayscale(1); background: #fff; border-radius: 50%; padding: .35rem; }
-.recommendation a { text-decoration: underline; text-underline-offset: .2rem; }
-
 .recommendation-indicators:not([hidden]) {
   display: flex;
   flex-wrap: wrap;
@@ -471,7 +584,7 @@ body {
   border-radius: 50%;
   background: currentColor;
 }
-.recommendation-indicators button[aria-current="true"]::before { border-width: 1px; background: transparent; }
+.recommendation-indicators button[aria-current="true"]::before { border-color: var(--accent); background: transparent; }
 
 @media (max-width: 32rem) {
   .recommendation-heading { flex-wrap: wrap; gap: .25rem .5rem; }

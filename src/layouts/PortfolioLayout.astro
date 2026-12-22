@@ -1,0 +1,53 @@
+---
+import '../styles/global.css';
+import { ClientRouter } from 'astro:transitions';
+import ProfileSidebar from '../components/ProfileSidebar.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  canonical?: string;
+  articlePage?: boolean;
+  publishedAt?: Date;
+  structuredData?: object;
+}
+
+const { title, description, canonical, articlePage = false, publishedAt, structuredData } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const panelAnimation = {
+  old: { name: 'panel-out', duration: 130, easing: 'ease-in', fillMode: 'both' },
+  new: { name: 'panel-in', duration: 240, delay: '100ms', easing: 'ease-out', fillMode: 'both' },
+};
+---
+<!doctype html>
+<html lang="en" transition:animate="none">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" type="image/svg+xml" href={`${base}/favicon.svg`} />
+    <meta name="description" content={description} />
+    <meta property="og:type" content={articlePage ? 'article' : 'website'} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    {publishedAt && <meta property="article:published_time" content={publishedAt.toISOString()} />}
+    {canonical && <meta property="og:url" content={canonical} />}
+    {canonical && <link rel="canonical" href={canonical} />}
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <title>{title}</title>
+    <noscript><style>.recommendation-slides { overflow-y: auto; } .recommendation { height: auto; margin-bottom: 1rem; }</style></noscript>
+    {structuredData && <script type="application/ld+json" set:html={JSON.stringify(structuredData).replace(/</g, '\\u003c')} />}
+    <ClientRouter />
+  </head>
+  <body>
+    <div class:list={['frame', { 'frame-article': articlePage }]}>
+      <ProfileSidebar {articlePage} />
+      <main class="portfolio-content" transition:name="portfolio-content" transition:animate={{ forwards: panelAnimation, backwards: panelAnimation }}>
+        <div class="portfolio-inner">
+          <slot />
+        </div>
+      </main>
+    </div>
+  </body>
+</html>

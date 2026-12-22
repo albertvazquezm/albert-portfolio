@@ -1,27 +1,10 @@
 ---
-import '../styles/global.css';
-import { parse } from 'yaml';
-import profileYaml from '../data/profile.yaml?raw';
-import projectsYaml from '../data/projects.yaml?raw';
-import recommendationsYaml from '../data/recommendations.yaml?raw';
+import PortfolioLayout from '../layouts/PortfolioLayout.astro';
 import ProjectCard from '../components/ProjectCard.astro';
-import type { ComponentProps } from 'astro/types';
+import { profile, projects } from '../lib/portfolio';
+import { articlePath, formatArticleDate, getArticles, readingTime } from '../lib/articles';
 
-const profile: {
-  name: string;
-  role: string;
-  location: string;
-  bio: string;
-  links: { label: string; href: string }[];
-} = parse(profileYaml);
-const projects: ComponentProps<typeof ProjectCard>['project'][] = parse(projectsYaml);
-for (const project of projects) {
-  if (project.company_logo?.startsWith('/')) {
-    project.company_logo = `${import.meta.env.BASE_URL.replace(/\/$/, '')}${project.company_logo}`;
-  }
-}
-const recommendations: { name: string; role: string; date: string; company: string; text: string }[] = parse(recommendationsYaml);
-const linkedIn = profile.links.find((link) => link.label === 'LinkedIn')?.href;
+const articles = await getArticles();
 const title = `${profile.name} — ${profile.role}`;
 const description = 'Lead AI engineer with over 13 years of experience building AI agents, document retrieval systems and full-stack applications.';
 const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : undefined;
@@ -36,144 +19,34 @@ const person = {
   ...(canonical ? { url: canonical } : {}),
 };
 ---
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <link rel="icon" type="image/svg+xml" href={`${import.meta.env.BASE_URL.replace(/\/$/, '')}/favicon.svg`} />
-    <meta name="description" content={description} />
-    <meta property="og:type" content="website" />
-    <meta property="og:title" content={title} />
-    <meta property="og:description" content={description} />
-    {canonical && <meta property="og:url" content={canonical} />}
-    {canonical && <link rel="canonical" href={canonical} />}
-    <meta name="twitter:card" content="summary" />
-    <meta name="twitter:title" content={title} />
-    <meta name="twitter:description" content={description} />
-    <title>{title}</title>
-    <noscript><style>.recommendation-slides { overflow-y: auto; } .recommendation { height: auto; margin-bottom: 1rem; }</style></noscript>
-    <script type="application/ld+json" set:html={JSON.stringify(person).replace(/</g, '\\u003c')} />
-  </head>
-  <body>
-    <main class="frame">
-      <header class="intro">
-        <div class="intro-content">
-        <h1>{profile.name}</h1>
-        <p class="intro-role">{profile.role}</p>
-        <p class="intro-location">{profile.location}</p>
-        <p class="intro-bio">{profile.bio}</p>
-        <nav class="intro-links" aria-label="Contact">
-          {profile.links.map((link) => <a href={link.href}>{link.label}</a>)}
-        </nav>
-        </div>
-        <section class="recommendation-carousel" aria-labelledby="recommendations-heading" aria-roledescription="carousel">
-          <div class="recommendation-heading">
-            <h2 id="recommendations-heading"><span aria-hidden="true">♥</span> What my clients say about me</h2>
-          <div class="recommendation-navigation">
-          <div class="recommendation-indicators" aria-label="Choose a recommendation" hidden>
-            {recommendations.map((recommendation, index) => (
-              <button type="button" data-slide={index} aria-label={`Show recommendation ${index + 1} from ${recommendation.name}`}></button>
-            ))}
+<PortfolioLayout {title} {description} {canonical} structuredData={person}>
+  {articles.length > 0 && <section id="articles" aria-labelledby="articles-heading">
+    <h2 id="articles-heading">Articles</h2>
+    <div class="article-list">
+      {articles.map((article) => (
+        <article class="article-preview">
+          <a class="article-preview-link" href={articlePath(article.id)}>
+            <h3 class="link-label">{article.data.title}</h3>
+            <span class="article-preview-arrow" aria-hidden="true">→</span>
+          </a>
+          <p>{article.data.description}</p>
+          <div class="article-preview-meta">
+            {article.data.publishedAt && <>
+              <time datetime={article.data.publishedAt.toISOString()}>{formatArticleDate(article.data.publishedAt)}</time>
+              <span aria-hidden="true">·</span>
+            </>}
+            <span>{readingTime(article)}</span>
           </div>
-            <button class="recommendation-arrow" type="button" data-direction="-1" aria-label="Previous recommendation" hidden><svg viewBox="0 0 32 12" aria-hidden="true"><path d="M31 6H2M7 1 2 6l5 5" /></svg></button>
-            <button class="recommendation-arrow" type="button" data-direction="1" aria-label="Next recommendation" hidden><svg viewBox="0 0 32 12" aria-hidden="true"><path d="M1 6h29M25 1l5 5-5 5" /></svg></button>
-          </div>
-          </div>
-          <div class="recommendation-stage">
-          <div class="recommendation-slides" aria-live="polite">
-            {recommendations.map((recommendation, index) => (
-              <blockquote class="recommendation" tabindex="0" role="group" aria-roledescription="slide" aria-label={`${index + 1} of ${recommendations.length}`}>
-                <div class="recommendation-content">
-                <div class="recommendation-text">{recommendation.text}</div>
-                <footer>
-                  {projects.find((project) => project.company_name === recommendation.company)?.company_logo && (
-                    <img class="recommendation-logo" src={projects.find((project) => project.company_name === recommendation.company)?.company_logo ?? undefined} alt={`${recommendation.company} logo`} width="40" height="40" loading="lazy" />
-                  )}
-                  <div class="recommendation-author">
-                    <strong>{recommendation.name}</strong>
-                    <span>{recommendation.role}</span>
-                    <span>{recommendation.date} · {linkedIn && <a href={linkedIn}>LinkedIn profile</a>}</span>
-                  </div>
-                </footer>
-                </div>
-              </blockquote>
-            ))}
-          </div>
-          </div>
-        </section>
-      </header>
+        </article>
+      ))}
+    </div>
+  </section>}
 
-      <section id="projects" aria-labelledby="projects-heading">
-        <h2 id="projects-heading">Experience</h2>
+  <section id="projects" aria-labelledby="projects-heading">
+    <h2 id="projects-heading">Experience</h2>
 
-        <div class="project-grid">
-          {projects.map((project, index) => <ProjectCard project={project} index={index} />)}
-        </div>
-      </section>
-    </main>
-
-    <script>
-      const carousel = document.querySelector('.recommendation-carousel');
-      if (carousel) {
-        const slides = Array.from(carousel.querySelectorAll<HTMLElement>('.recommendation'));
-        const arrows = Array.from(carousel.querySelectorAll<HTMLButtonElement>('.recommendation-arrow'));
-        const indicators = carousel.querySelector<HTMLElement>('.recommendation-indicators');
-        const dots = Array.from(carousel.querySelectorAll<HTMLButtonElement>('[data-slide]'));
-        let current = 0;
-        let requested = current;
-        let transitioning = false;
-        if (slides.length > 1 && arrows.length && indicators) {
-          const showCurrent = () => {
-            slides.forEach((slide, index) => {
-              slide.hidden = index !== current;
-              if (index === current) slide.scrollTop = 0;
-            });
-            dots.forEach((dot, index) => {
-              if (index === current) dot.setAttribute('aria-current', 'true');
-              else dot.removeAttribute('aria-current');
-            });
-          };
-          const showSlide = async (next: number) => {
-            requested = next;
-            if (transitioning) return;
-            transitioning = true;
-            while (current !== requested) {
-              if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-                current = requested;
-                showCurrent();
-                continue;
-              }
-
-              const fadeOut = slides[current].animate([{ opacity: 1 }, { opacity: 0 }], {
-                duration: 200, easing: 'ease-in-out', fill: 'forwards',
-              });
-              await fadeOut.finished;
-              current = requested;
-              showCurrent();
-              fadeOut.cancel();
-              await slides[current].animate([{ opacity: 0 }, { opacity: 1 }], {
-                duration: 240, easing: 'ease-in-out',
-              }).finished;
-            }
-            transitioning = false;
-          };
-          showCurrent();
-          arrows.forEach((arrow) => { arrow.hidden = false; });
-          indicators.hidden = false;
-          indicators.addEventListener('click', (event) => {
-            const dot = (event.target as Element).closest<HTMLButtonElement>('button[data-slide]');
-            if (!dot) return;
-            showSlide(Number(dot.dataset.slide));
-          });
-          carousel.addEventListener('click', (event) => {
-            const button = (event.target as Element).closest<HTMLButtonElement>('button[data-direction]');
-            if (!button) return;
-            const direction = Number(button.dataset.direction);
-            showSlide((requested + direction + slides.length) % slides.length);
-          });
-        }
-      }
-    </script>
-  </body>
-</html>
+    <div class="project-grid">
+      {projects.map((project, index) => <ProjectCard project={project} index={index} />)}
+    </div>
+  </section>
+</PortfolioLayout>
