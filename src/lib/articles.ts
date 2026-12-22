@@ -1,11 +1,7 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
 
-const articlesEnabled = false;
-
 export async function getArticles() {
-  if (!articlesEnabled) return [];
-
-  const articles = await getCollection('articles');
+  const articles = await getCollection('articles', (article) => article.data.publishedAt !== undefined);
   return articles.sort((a, b) =>
     (b.data.publishedAt?.getTime() ?? 0) - (a.data.publishedAt?.getTime() ?? 0)
     || a.id.localeCompare(b.id),

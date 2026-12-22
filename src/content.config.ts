@@ -8,6 +8,12 @@ const articles = defineCollection({
     title: z.string(),
     description: z.string(),
     publishedAt: z.coerce.date().optional(),
+    socialImage: z.object({
+      path: z.string().startsWith('/'),
+      alt: z.string(),
+      width: z.number().int().positive(),
+      height: z.number().int().positive(),
+    }).optional(),
   }),
 });
 

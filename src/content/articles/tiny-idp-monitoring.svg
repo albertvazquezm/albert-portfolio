@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="620" height="410" viewBox="0 0 620 410" role="img" aria-labelledby="title description">
+  <title id="title">Metrics, alert thresholds and email notifications</title>
+  <desc id="description">The application reads API traffic and model latency metrics. An unusually long daytime period without requests or model response time above its latency threshold triggers an email alert.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="strokeWidth">
+      <path d="M0 0L7 3.5L0 7Z" fill="#475569"/>
+    </marker>
+    <style>
+      text { font-family: system-ui, sans-serif; text-anchor: middle; fill: #20252b; }
+      .label { font-size: 15px; font-weight: 650; }
+      .detail { font-size: 13px; fill: #475569; }
+      .flow { fill: none; stroke: #475569; stroke-width: 1.7; stroke-linejoin: round; marker-end: url(#arrow); }
+      .decision { fill: #fff0bf; stroke: #c5a650; stroke-width: 1.3; }
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.3; }
+    </style>
+  </defs>
+
+  <rect x="136" y="14" width="300" height="53" class="box"/>
+  <text x="286" y="36" class="label">Read metrics</text>
+  <text x="286" y="54" class="detail">API traffic and AI model latency</text>
+  <path class="flow" d="M286 67V94"/>
+
+  <path d="M286 94L436 149L286 204L136 149Z" class="decision"/>
+  <text x="286" y="135" class="label">No API requests</text>
+  <text x="286" y="153" class="label">for a long period</text>
+  <text x="286" y="171" class="label">during the day?</text>
+
+  <path class="flow" d="M286 204V236"/>
+  <text x="306" y="223" class="detail">No</text>
+  <path d="M286 236L436 284L286 332L136 284Z" class="decision"/>
+  <text x="286" y="280" class="label">AI model latency</text>
+  <text x="286" y="298" class="label">above threshold?</text>
+
+  <path d="M436 149H466V284H436" fill="none" stroke="#475569" stroke-width="1.7" stroke-linejoin="round"/>
+  <text x="452" y="139" class="detail">Yes</text>
+  <text x="452" y="274" class="detail">Yes</text>
+  <path class="flow" d="M466 216.5H486"/>
+  <rect x="486" y="190" width="122" height="53" fill="#e5f1e9" stroke="#8bb29c" stroke-width="1.3"/>
+  <text x="547" y="212" class="label">Send email</text>
+  <text x="547" y="230" class="label">alert</text>
+
+  <path class="flow" d="M286 332V356"/>
+  <text x="306" y="348" class="detail">No</text>
+  <rect x="136" y="356" width="300" height="42" class="box"/>
+  <text x="286" y="382" class="label">Continue monitoring</text>
+  <path class="flow" d="M547 243V377H436"/>
+  <path class="flow" d="M136 377H28V40H136"/>
+</svg>

@@ -19,21 +19,30 @@ const { article } = Astro.props;
 const { Content } = await render(article);
 const { title, description, publishedAt } = article.data;
 const author = profile.name;
-const pageTitle = `${title} — ${author}`;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const home = `${base}/`;
 const canonical = Astro.site ? new URL(articlePath(article.id), Astro.site).href : undefined;
+const authorUrl = Astro.site ? new URL(home, Astro.site).href : undefined;
+const socialImage = article.data.socialImage;
+const image = socialImage && {
+  url: Astro.site ? new URL(`${base}${socialImage.path}`, Astro.site).href : `${base}${socialImage.path}`,
+  alt: socialImage.alt,
+  width: socialImage.width,
+  height: socialImage.height,
+};
 const structuredData = {
   '@context': 'https://schema.org',
   '@type': 'Article',
   headline: title,
   description,
-  author: { '@type': 'Person', name: author },
+  inLanguage: 'en',
+  author: { '@type': 'Person', name: author, ...(authorUrl ? { url: authorUrl } : {}) },
+  ...(image ? { image: { '@type': 'ImageObject', url: image.url, width: image.width, height: image.height } } : {}),
   ...(publishedAt ? { datePublished: publishedAt.toISOString() } : {}),
   ...(canonical ? { mainEntityOfPage: canonical } : {}),
 };
 ---
-<PortfolioLayout title={pageTitle} {description} {canonical} articlePage {publishedAt} {structuredData}>
+<PortfolioLayout {title} {description} {canonical} articlePage {publishedAt} {structuredData} {image}>
   <div class="reading-main">
     <nav class="reading-nav" aria-label="Article navigation">
       <a class="reading-back" href={`${home}#articles`}><span aria-hidden="true">←</span> <span class="link-label">Back</span></a>
@@ -146,6 +155,49 @@ const structuredData = {
   .article-body :global(pre) { margin: 1.5em 0; padding: 1rem; overflow-x: auto; font-size: .9em; line-height: 1.6; overflow-wrap: normal; }
   .article-body :global(pre code) { padding: 0; background: transparent; font-size: inherit; }
   .article-body :global(img) { max-width: 100%; height: auto; margin-block: 1.5em; }
+  .article-body :global(.article-diagram) { max-width: 500px; margin: 1.15em auto 1.5em; overflow-x: auto; }
+  .article-body :global(.article-diagram p) { margin: 0; }
+  .article-body :global(.article-diagram img) { width: 100%; min-width: 440px; margin: 0; }
+  .article-body :global(.article-photo) { max-width: 380px; margin: 1.5em auto; }
+  .article-body :global(.article-photo p) { margin: 0; }
+  .article-body :global(.article-photo img) { display: block; width: 100%; margin: 0; border-radius: .5rem; }
+  .article-body :global(.article-photo figcaption) { margin-top: .5rem; font-size: .875rem; color: var(--muted); text-align: center; }
+  .article-body :global(.article-metrics) {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .75rem;
+    margin: 0 0 1.5em;
+  }
+  .article-body :global(.article-metric) {
+    min-width: 0;
+    padding: clamp(.85rem, 3vw, 1.5rem);
+    border-radius: .5rem;
+    background: #fff0bf;
+    color: #342600;
+  }
+  .article-body :global(.article-metric:nth-child(2)) { background: #e4e9ff; color: #26335c; }
+  .article-body :global(.article-metric:nth-child(3)) { background: #dceee0; color: #20492c; }
+  .article-body :global(.article-metric:nth-child(4)) { background: #f0e2f5; color: #512e62; }
+  .article-body :global(.article-metric dt) { font-size: .9rem; font-weight: 600; }
+  .article-body :global(.article-metric dd) {
+    margin-top: .25rem;
+    font-size: clamp(1.55rem, 4vw, 2.5rem);
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -.05em;
+    font-variant-numeric: tabular-nums;
+  }
+  .article-body :global(.article-metric dd span) {
+    display: block;
+    margin-top: .5rem;
+    font-size: .8rem;
+    font-weight: 500;
+    line-height: 1.4;
+    letter-spacing: normal;
+  }
+  @media (max-width: 380px) {
+    .article-body :global(.article-metrics) { grid-template-columns: 1fr; }
+  }
   .article-body :global(hr) { border-top: 1px solid #d8d8d8; margin-block: 2em; }
   .article-body :global(table) { display: block; max-width: 100%; overflow-x: auto; margin: 1.5em 0; font-family: var(--font-body); font-size: .85em; }
   .article-body :global(th), .article-body :global(td) { padding: .6em .8em; border: 1px solid #d8d8d8; text-align: left; }
