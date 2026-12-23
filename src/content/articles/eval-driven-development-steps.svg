@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="620" height="563" viewBox="0 0 620 563" role="img" aria-labelledby="title description">
+  <title id="title">Evaluation-driven development and regression checks</title>
+  <desc id="description">Five sequential steps: receive feedback about an incorrect contract date, extend the evaluation, reproduce the failure, inject the current date into the prompt and rerun the full dataset. Results show the new criterion passing and all earlier criteria still passing.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="strokeWidth"><path d="M0 0L7 3.5L0 7Z" fill="#475569"/></marker>
+    <style>
+      text { font-family: system-ui, sans-serif; fill: #20252b; }
+      .label { font-size: 15px; font-weight: 650; text-anchor: middle; }
+      .detail { font-size: 13px; fill: #475569; }
+      .flow { fill: none; stroke: #475569; stroke-width: 1.7; stroke-linejoin: round; marker-end: url(#arrow); }
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.3; }
+      .pass { fill: #e5f1e9; stroke: #8bb29c; stroke-width: 1; }
+      .state { font-size: 13px; font-weight: 650; text-anchor: middle; fill: #20492c; }
+    </style>
+    <g id="pass"><rect width="86" height="24" rx="3" class="pass"/><text x="43" y="17" class="state">Pass</text></g>
+  </defs>
+  <rect x="100" y="12" width="420" height="46" rx="23" fill="#fff0bf" stroke="#c5a650" stroke-width="1.3"/>
+  <text x="310" y="31" class="label">1. New evaluation feedback</text>
+  <text x="310" y="48" class="detail" text-anchor="middle">The agreement uses an incorrect date.</text>
+  <path class="flow" d="M310 58V76"/>
+
+  <rect x="100" y="76" width="420" height="46" class="box"/>
+  <text x="310" y="95" class="label">2. Extend evaluation</text>
+  <text x="310" y="112" class="detail" text-anchor="middle">Add the date requirement to the dataset.</text>
+  <path class="flow" d="M310 122V140"/>
+
+  <rect x="100" y="140" width="420" height="46" class="box"/>
+  <text x="310" y="159" class="label">3. Run evaluation</text>
+  <text x="310" y="176" class="detail" text-anchor="middle">Reproduce the failure.</text>
+  <path class="flow" d="M310 186V204"/>
+
+  <rect x="100" y="204" width="420" height="46" class="box"/>
+  <text x="310" y="223" class="label">4. Update instructions</text>
+  <text x="310" y="240" class="detail" text-anchor="middle">Inject the current date into the prompt.</text>
+  <path class="flow" d="M310 250V268"/>
+
+  <rect x="100" y="268" width="420" height="46" rx="23" fill="#e5f1e9" stroke="#8bb29c" stroke-width="1.3"/>
+  <text x="310" y="287" class="label">5. Rerun the full dataset</text>
+  <text x="310" y="304" class="detail" text-anchor="middle">Verify the new requirement and existing ones.</text>
+  <path class="flow" d="M310 314V329"/>
+
+  <g transform="translate(0 180)">
+  <rect x="20" y="149" width="580" height="221" rx="5" fill="#fff" stroke="#94a3b8" stroke-width="1.3"/>
+  <path d="M25 149H595Q600 149 600 154V184H20V154Q20 149 25 149Z" fill="#e4edfc"/>
+  <text x="35" y="172" font-size="15" font-weight="650">Requirement</text>
+  <text x="444" y="172" class="label">Before</text>
+  <text x="548" y="172" class="label">After</text>
+  <path d="M20 184H600 M20 215H600 M20 246H600 M20 277H600 M20 308H600 M20 339H600" stroke="#d8dfe6"/>
+  <rect x="21" y="340" width="578" height="29" fill="#fff8e4"/>
+  <g class="detail">
+    <text x="35" y="204">Identifies both parties</text>
+    <text x="35" y="235">Property acquired before marriage</text>
+    <text x="35" y="266">Handling of jointly acquired assets</text>
+    <text x="35" y="297">Responsibility for existing debts</text>
+    <text x="35" y="328">Vehicle and registration number</text>
+    <text x="35" y="359" font-weight="650">+ Contract date matches today's date</text>
+  </g>
+  <use href="#pass" x="401" y="187"/><use href="#pass" x="505" y="187"/>
+  <use href="#pass" x="401" y="218"/><use href="#pass" x="505" y="218"/>
+  <use href="#pass" x="401" y="249"/><use href="#pass" x="505" y="249"/>
+  <use href="#pass" x="401" y="280"/><use href="#pass" x="505" y="280"/>
+  <use href="#pass" x="401" y="311"/><use href="#pass" x="505" y="311"/>
+  <rect x="401" y="342" width="86" height="24" rx="3" fill="#fbe3e3" stroke="#d39999"/>
+  <text x="444" y="359" class="state" style="fill:#a43232">Fail</text>
+  <use href="#pass" x="505" y="342"/>
+  </g>
+</svg>

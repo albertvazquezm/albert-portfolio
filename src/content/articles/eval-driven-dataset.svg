@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="620" height="346" viewBox="0 0 620 346" role="img" aria-labelledby="title description">
+  <title id="title">One evaluation dataset entry</title>
+  <desc id="description">The user request and attached vehicle Word document are the inputs. The expected requirements cover identification of the parties, separate property, jointly acquired property, existing debts and vehicle registration.</desc>
+  <defs>
+    <style>
+      text { font-family: system-ui, sans-serif; fill: #20252b; }
+      .label { font-size: 15px; font-weight: 650; }
+      .detail { font-size: 14px; fill: #475569; }
+    </style>
+  </defs>
+  <rect x="20" y="12" width="580" height="322" rx="6" fill="#fff" stroke="#94a3b8" stroke-width="1.3"/>
+  <path d="M26 12H594Q600 12 600 18V51H20V18Q20 12 26 12Z" fill="#e4edfc" stroke="#8ba7c4" stroke-width="1.3"/>
+  <text x="38" y="37" class="label">Evaluation · Prenuptial agreement</text>
+  <text x="38" y="74" class="label">User query</text>
+  <text x="38" y="95" class="detail">Generate a prenuptial agreement between José and María</text>
+  <text x="38" y="114" class="detail">using the attached vehicle information.</text>
+  <rect x="38" y="126" width="192" height="30" rx="3" fill="#f7f9fc" stroke="#94a3b8"/>
+  <path d="M48 133h10l5 5v11H48Z M58 133v5h5" fill="#e4edfc" stroke="#8ba7c4"/>
+  <text x="71" y="146" class="detail">05_vehicle.docx</text>
+  <path d="M38 169H582" stroke="#d8dfe6"/>
+  <text x="38" y="191" class="label">Expected requirements</text>
+  <g fill="#fff" stroke="#8ba7c4" stroke-width="1.3">
+    <rect x="38" y="207" width="14" height="14" rx="2"/>
+    <rect x="38" y="232" width="14" height="14" rx="2"/>
+    <rect x="38" y="257" width="14" height="14" rx="2"/>
+    <rect x="38" y="282" width="14" height="14" rx="2"/>
+    <rect x="38" y="307" width="14" height="14" rx="2"/>
+  </g>
+  <text x="62" y="219" class="detail">Identifies both parties as José and María.</text>
+  <text x="62" y="244" class="detail">Includes a clause on ownership of property acquired before marriage.</text>
+  <text x="62" y="269" class="detail">Defines how jointly acquired assets will be handled.</text>
+  <text x="62" y="294" class="detail">Addresses responsibility for existing individual debts.</text>
+  <text x="62" y="319" class="detail">Includes the vehicle and its registration number from document 05.</text>
+</svg>

@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="620" height="348" viewBox="0 0 620 348" role="img" aria-labelledby="title description">
+  <title id="title">How production feedback increases agent complexity</title>
+  <desc id="description">Production feedback introduces more context, rules, exceptions and use-case instructions into the prompt, as well as conditionally injected tool instructions and additional tools. These changes affect the agent's behavior.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="strokeWidth"><path d="M0 0L7 3.5L0 7Z" fill="#475569"/></marker>
+    <style>
+      text { font-family: system-ui, sans-serif; text-anchor: middle; fill: #20252b; }
+      .label { font-size: 15px; font-weight: 650; }
+      .detail { font-size: 13px; fill: #475569; }
+      .flow { fill: none; stroke: #475569; stroke-width: 1.7; stroke-linejoin: round; marker-end: url(#arrow); }
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.3; }
+      .added { fill: #e4edfc; stroke: #8ba7c4; stroke-width: 1; }
+    </style>
+  </defs>
+  <rect x="168" y="12" width="284" height="44" rx="22" fill="#fff0bf" stroke="#c5a650" stroke-width="1.3"/>
+  <text x="310" y="31" class="label">Production feedback</text>
+  <text x="310" y="47" class="detail">Customers and legal experts</text>
+  <path d="M310 56V76" fill="none" stroke="#475569" stroke-width="1.7"/>
+  <path class="flow" d="M310 76H202V94"/>
+  <path class="flow" d="M310 76H502V94"/>
+
+  <rect x="20" y="94" width="364" height="174" class="box"/>
+  <text x="202" y="116" class="label">Prompt</text>
+  <rect x="34" y="128" width="336" height="29" fill="#fff" stroke="#94a3b8"/>
+  <text x="202" y="147" class="detail">Initial drafting instructions</text>
+  <rect x="34" y="165" width="163" height="29" class="added"/>
+  <rect x="207" y="165" width="163" height="29" class="added"/>
+  <text x="115.5" y="184" class="detail">+ More context</text>
+  <text x="288.5" y="184" class="detail">+ Rules</text>
+  <rect x="34" y="202" width="163" height="29" class="added"/>
+  <rect x="207" y="202" width="163" height="29" class="added"/>
+  <text x="115.5" y="221" class="detail">+ Exceptions</text>
+  <text x="288.5" y="221" class="detail">+ New use cases</text>
+  <rect x="34" y="239" width="336" height="21" class="added" stroke-dasharray="4 3"/>
+  <text x="202" y="254" class="detail">+ Conditional tool instructions</text>
+
+  <rect x="404" y="94" width="196" height="174" class="box"/>
+  <text x="502" y="116" class="label">Tools</text>
+  <rect x="418" y="128" width="168" height="29" fill="#fff" stroke="#94a3b8"/>
+  <text x="502" y="147" class="detail">Existing tools</text>
+  <rect x="418" y="165" width="168" height="29" class="added"/>
+  <text x="502" y="184" class="detail">+ New tools</text>
+  <rect x="418" y="202" width="168" height="58" class="added" stroke-dasharray="4 3"/>
+  <text x="502" y="225" class="detail">+ Tools enabled</text>
+  <text x="502" y="242" class="detail">for relevant requests</text>
+
+  <path d="M202 268V282H502V268" fill="none" stroke="#475569" stroke-width="1.7" stroke-linejoin="round"/>
+  <path class="flow" d="M310 282V294"/>
+  <rect x="170" y="294" width="280" height="42" rx="21" fill="#e5f1e9" stroke="#8bb29c" stroke-width="1.3"/>
+  <text x="310" y="320" class="label">Evolving drafting agent</text>
+</svg>

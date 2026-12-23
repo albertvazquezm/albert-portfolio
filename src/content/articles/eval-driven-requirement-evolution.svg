@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="620" height="253" viewBox="0 0 620 253" role="img" aria-labelledby="title description">
+  <title id="title">The agent and evaluation dataset evolve together</title>
+  <desc id="description">Across four agent versions, the evaluation dataset starts with baseline requirements A and B, then adds requirements C, D and E across successive versions. Every version is checked against the accumulated requirements.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="strokeWidth"><path d="M0 0L7 3.5L0 7Z" fill="#475569"/></marker>
+    <style>
+      text { font-family: system-ui, sans-serif; text-anchor: middle; fill: #20252b; }
+      .label { font-size: 15px; font-weight: 650; }
+      .detail { font-size: 13px; fill: #475569; }
+      .flow { fill: none; stroke: #475569; stroke-width: 1.7; stroke-linejoin: round; marker-end: url(#arrow); }
+      .box { fill: #e4edfc; stroke: #8ba7c4; stroke-width: 1.3; }
+    </style>
+    <g id="base"><rect width="104" height="24" class="box"/><text x="52" y="17" class="detail">Requirement A</text><rect y="28" width="104" height="24" class="box"/><text x="52" y="45" class="detail">Requirement B</text></g>
+    <g id="requirement"><rect width="104" height="24" class="box"/><text x="52" y="17" class="detail">Requirement C</text></g>
+    <g id="requirement-d"><rect width="104" height="24" class="box"/><text x="52" y="17" class="detail">Requirement D</text></g>
+  </defs>
+  <rect x="16" y="12" width="130" height="37" rx="18.5" fill="#e5f1e9" stroke="#8bb29c" stroke-width="1.3"/>
+  <rect x="168" y="12" width="130" height="37" rx="18.5" fill="#e5f1e9" stroke="#8bb29c" stroke-width="1.3"/>
+  <rect x="320" y="12" width="130" height="37" rx="18.5" fill="#e5f1e9" stroke="#8bb29c" stroke-width="1.3"/>
+  <rect x="472" y="12" width="130" height="37" rx="18.5" fill="#e5f1e9" stroke="#8bb29c" stroke-width="1.3"/>
+  <text x="81" y="35" class="label">Agent v1</text>
+  <text x="233" y="35" class="label">Agent v2</text>
+  <text x="385" y="35" class="label">Agent v3</text>
+  <text x="537" y="35" class="label">Agent v4</text>
+  <path class="flow" d="M146 30.5H168"/>
+  <path class="flow" d="M298 30.5H320"/>
+  <path class="flow" d="M450 30.5H472"/>
+  <path class="flow" d="M81 49V67"/>
+  <path class="flow" d="M233 49V67"/>
+  <path class="flow" d="M385 49V67"/>
+  <path class="flow" d="M537 49V67"/>
+  <text x="81" y="81" class="detail">2 requirements</text>
+  <text x="233" y="81" class="detail">3 requirements</text>
+  <text x="385" y="81" class="detail">4 requirements</text>
+  <text x="537" y="81" class="detail">5 requirements</text>
+  <use href="#base" x="29" y="91"/>
+  <use href="#base" x="181" y="91"/>
+  <use href="#base" x="333" y="91"/>
+  <use href="#base" x="485" y="91"/>
+  <rect x="181" y="147" width="104" height="24" fill="#fff0bf" stroke="#c5a650"/>
+  <text x="233" y="164" class="detail">Requirement C</text>
+  <use href="#requirement" x="333" y="147"/>
+  <use href="#requirement" x="485" y="147"/>
+  <rect x="333" y="175" width="104" height="24" fill="#fff0bf" stroke="#c5a650"/>
+  <text x="385" y="192" class="detail">Requirement D</text>
+  <use href="#requirement-d" x="485" y="175"/>
+  <rect x="485" y="203" width="104" height="24" fill="#fff0bf" stroke="#c5a650"/>
+  <text x="537" y="220" class="detail">Requirement E</text>
+  <path class="flow" d="M29 240H589"/>
+  <rect x="229" y="230" width="162" height="21" fill="#fff"/>
+  <text x="310" y="245" class="detail">Growing evaluation dataset</text>
+</svg>

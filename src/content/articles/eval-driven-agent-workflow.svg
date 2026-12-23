@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="620" height="638" viewBox="0 0 620 638" role="img" aria-labelledby="title description">
+  <title id="title">Legal document drafting workflow</title>
+  <desc id="description">A user requests a prenuptial agreement and attaches a Word document. The agent gathers requirements, queries a legal vector database, uses an LLM to plan the document and makes a separate LLM call for each section in sequence, reusing cached prior context.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="strokeWidth"><path d="M0 0L7 3.5L0 7Z" fill="#475569"/></marker>
+    <marker id="cache-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="strokeWidth"><path d="M0 0L7 3.5L0 7Z" fill="#8ba7c4"/></marker>
+    <style>
+      text { font-family: system-ui, sans-serif; text-anchor: middle; fill: #20252b; }
+      .label { font-size: 15px; font-weight: 650; }
+      .detail { font-size: 13px; fill: #475569; }
+      .flow { fill: none; stroke: #475569; stroke-width: 1.7; stroke-linejoin: round; marker-end: url(#arrow); }
+      .box { fill: #fff; stroke: #94a3b8; stroke-width: 1.3; }
+      .service { fill: #fff0bf; stroke: #c5a650; stroke-width: 1.3; }
+    </style>
+  </defs>
+
+  <rect x="12" y="46" width="72" height="38" rx="19" class="box"/>
+  <text x="48" y="70" class="label">User</text>
+  <path class="flow" d="M84 65H112"/>
+  <rect x="112" y="12" width="376" height="106" rx="8" fill="#e4edfc" stroke="#8ba7c4" stroke-width="1.3"/>
+  <text x="300" y="35" class="label">Start · 1. Gather requirements</text>
+  <text x="300" y="56" class="detail">“Generate a prenuptial agreement for José and María</text>
+  <text x="300" y="74" class="detail">using the attached vehicle information.”</text>
+  <rect x="208" y="84" width="184" height="25" rx="3" fill="#fff" stroke="#8ba7c4"/>
+  <path d="M221 90h8l4 4v9h-12z M229 90v4h4" fill="#e4edfc" stroke="#8ba7c4" stroke-width=".9"/>
+  <text x="307" y="101" class="detail">05_vehicle.docx</text>
+  <path class="flow" d="M300 118V143"/>
+
+  <rect x="112" y="143" width="376" height="76" class="box"/>
+  <text x="300" y="164" class="label">2. Legal research</text>
+  <text x="300" y="183" class="detail">Research applicable law and relevant legal sources</text>
+  <text x="300" y="199" class="detail">to determine how to draft the document.</text>
+  <path class="flow" d="M488 181H518"/>
+  <path d="M518 158a45 11 0 0 1 90 0v45a45 11 0 0 1-90 0Z" fill="#fff" stroke="#94a3b8" stroke-width="1.3"/>
+  <ellipse cx="563" cy="158" rx="45" ry="11" fill="#e4edfc" stroke="#94a3b8" stroke-width="1.3"/>
+  <text x="563" y="184" class="label">Legal</text>
+  <text x="563" y="201" class="detail">vector DB</text>
+  <path class="flow" d="M300 219V244"/>
+
+  <rect x="112" y="244" width="376" height="77" class="box"/>
+  <text x="300" y="266" class="label">3. Document outline</text>
+  <text x="300" y="285" class="detail">Plan the required sections and what each must cover,</text>
+  <text x="300" y="303" class="detail">using the requirements and legal research.</text>
+  <path class="flow" d="M488 282.5H518"/>
+  <rect x="518" y="263" width="90" height="39" rx="3" class="service"/>
+  <text x="563" y="287" class="label">LLM</text>
+  <path class="flow" d="M300 321V346"/>
+
+  <rect x="34" y="346" width="552" height="211" class="box"/>
+  <text x="310" y="368" class="label">4. Section-by-section generation</text>
+  <text x="310" y="386" class="detail">Draft each section in order, preserving earlier sections in context.</text>
+
+  <path d="M54 430v-7h378v7 M243 423V405H511V430" fill="none" stroke="#8ba7c4" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M511 405V438" fill="none" stroke="#8ba7c4" stroke-width="1.5" marker-end="url(#cache-arrow)"/>
+  <rect x="258" y="394" width="233" height="22" fill="#fff"/>
+  <text x="374.5" y="409" class="detail">Cached context from sections 1–3</text>
+
+  <rect x="54" y="438" width="110" height="35" fill="#e4edfc" stroke="#8ba7c4"/>
+  <rect x="188" y="438" width="110" height="35" fill="#e4edfc" stroke="#8ba7c4"/>
+  <rect x="322" y="438" width="110" height="35" fill="#e4edfc" stroke="#8ba7c4"/>
+  <rect x="456" y="438" width="110" height="35" fill="#e5f1e9" stroke="#8bb29c"/>
+  <text x="109" y="460" class="label">Section 1</text>
+  <text x="243" y="460" class="label">Section 2</text>
+  <text x="377" y="460" class="label">Section 3</text>
+  <text x="511" y="460" class="label">Section 4</text>
+  <path class="flow" d="M164 455.5H188"/>
+  <path class="flow" d="M298 455.5H322"/>
+  <path class="flow" d="M432 455.5H456"/>
+
+  <path class="flow" d="M109 473V498"/>
+  <path class="flow" d="M243 473V498"/>
+  <path class="flow" d="M377 473V498"/>
+  <path class="flow" d="M511 473V498"/>
+  <rect x="67" y="498" width="84" height="34" rx="3" class="service"/>
+  <rect x="201" y="498" width="84" height="34" rx="3" class="service"/>
+  <rect x="335" y="498" width="84" height="34" rx="3" class="service"/>
+  <rect x="469" y="498" width="84" height="34" rx="3" class="service"/>
+  <text x="109" y="520" class="label">LLM</text>
+  <text x="243" y="520" class="label">LLM</text>
+  <text x="377" y="520" class="label">LLM</text>
+  <text x="511" y="520" class="label">LLM</text>
+
+  <path class="flow" d="M300 557V582"/>
+  <rect x="150" y="582" width="300" height="44" rx="22" fill="#e5f1e9" stroke="#8bb29c" stroke-width="1.3"/>
+  <text x="300" y="609" class="label">Generated legal document</text>
+</svg>
