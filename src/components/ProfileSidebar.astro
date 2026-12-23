@@ -1,5 +1,6 @@
 ---
 import { profile, projects, recommendations } from '../lib/portfolio';
+import CopyContent from './CopyContent.astro';
 
 interface Props {
   articlePage: boolean;
@@ -17,6 +18,7 @@ const linkedIn = profile.links.find((link) => link.label === 'LinkedIn')?.href;
   <p class="intro-bio">{profile.bio}</p>
   <nav class="intro-links" aria-label="Portfolio links">
     {profile.links.map((link) => <a href={link.href}>{link.label}</a>)}
+    <CopyContent />
   </nav>
   </div>
   <section transition:persist="recommendations" class="recommendation-carousel" aria-labelledby="recommendations-heading" aria-roledescription="carousel">
