@@ -1,6 +1,7 @@
 # Dates use YYYY-MM; null means the available information does not specify a value.
 # Logo assets are stored under public/logos. Source links record where each mark was found.
 - company_name: Karnov Group
+  company_website: https://www.karnovgroup.com/
   company_country: Sweden
   company_logo: /logos/karnov.png
   company_logo_source: https://www.karnovgroup.com/en/
@@ -45,6 +46,7 @@
         security checks.
 
 - company_name: Tiny IDP
+  company_website: https://tiny-idp.com/
   company_country: Spain
   company_logo: /logos/tiny-idp.svg
   company_logo_source: https://tiny-idp.com/
@@ -79,6 +81,7 @@
         the service on Google Cloud Run.
 
 - company_name: Cori Clinical
+  company_website: https://www.cori-clinical.com/
   company_country: United Kingdom
   company_logo: /logos/cori.svg
   company_logo_source: https://www.cori-clinical.com/
@@ -118,6 +121,7 @@
         Worked directly with clinical experts to evaluate and improve the generated documents.
 
 - company_name: A.Team
+  company_website: https://www.a.team/
   company_country: United States
   company_logo: /logos/ateam.png
   company_logo_source: https://www.a.team/about
@@ -156,6 +160,7 @@
         delivery and engagement and automate decisions about subscriptions.
 
 - company_name: Accenture (Vodacom)
+  company_website: https://www.accenture.com/
   company_country: South Africa
   company_logo: /logos/accenture.svg
   company_logo_source: https://investor.accenture.com/
@@ -202,6 +207,7 @@
         All of them went on to find jobs at technology companies.
 
 - company_name: ABB Robotics
+  company_website: https://new.abb.com/products/robotics
   company_country: Switzerland
   company_logo: /logos/abb.svg
   company_logo_source: https://commons.wikimedia.org/wiki/File:ABB_logo.svg
@@ -232,6 +238,7 @@
         environments, including robots without internet access.
 
 - company_name: Adaptive Consulting
+  company_website: https://weareadaptive.com/
   company_country: United Kingdom
   company_logo: /logos/adaptive.png
   company_logo_source: https://weareadaptive.com/
@@ -254,6 +261,7 @@
         updates for installed desktop clients.
 
 - company_name: Desigual
+  company_website: https://www.desigual.com/
   company_country: Spain
   company_logo: /logos/desigual.png
   company_logo_source: https://www.desigual.com/en_US/
@@ -276,6 +284,7 @@
         website could be migrated incrementally.
 
 - company_name: Havas Media & other clients
+  company_website: https://havasmedianetwork.com/
   company_country: Spain
   company_logo: /logos/havas.webp
   company_logo_source: https://havasmedianetwork.com/
