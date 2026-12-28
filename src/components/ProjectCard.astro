@@ -15,6 +15,7 @@ interface Props {
     company_country: string;
     engagement: 'Freelance' | 'Employee' | 'Own project';
     work_arrangement?: 'Remote' | 'On-site';
+    company_website?: string;
     company_logo: string | null;
     company_logo_source?: string;
   };
@@ -44,7 +45,7 @@ const companyId = `project-company-${index}`;
         {yearLabel && <p class="project-year">{yearLabel}</p>}
       </div>
       <div class="project-company">
-        <p id={companyId}>{project.company_name}</p>
+        <p id={companyId}>{project.company_website ? <a href={project.company_website} target="_blank" rel="noopener noreferrer">{project.company_name}</a> : project.company_name}</p>
         <p class="project-country">{project.company_country}</p>
       </div>
     </div>
